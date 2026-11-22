@@ -3,9 +3,8 @@
 # it lands on main — the publish workflows only run on release, so without this a
 # red build stays invisible until release time.
 #
-# JDK 21 Temurin (not 25): the build pins java.version=21 and enforces it via
-# maven-enforcer requireJavaVersion, matching the publish workflows. `verify` also
-# exercises the integration-test (-it) module.
+# JDK 21 Zulu, as in the publish workflow: CI builds what a release builds.
+# `verify` also exercises the integration-test (-it) module.
 name: CI
 
 on:
@@ -25,8 +24,8 @@ jobs:
       - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
-          java-version: '25.0.5+8.0.LTS'
-          distribution: 'temurin'
+          java-version: '21'
+          distribution: 'zulu'
           cache: 'maven'
 
       - name: Build and verify
